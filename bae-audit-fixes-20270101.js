@@ -30,8 +30,12 @@
   }
 
   function soldTitle() {
-    if (path !== '/properties/906-cottonwood-cv') return;
-    var want = '906 Cottonwood Cv, Cedar Park, TX – Sold | Baemayr';
+    var titles = {
+      '/properties/906-cottonwood-cv': '906 Cottonwood Cv, Cedar Park, TX – Sold | Baemayr',
+      '/properties/6409-burns-st-304': '6409 Burns St #304, Austin, TX – Sold | Baemayr'
+    };
+    var want = titles[path];
+    if (!want) return;
     if (document.title !== want) document.title = want;
     var og = document.querySelector('meta[property="og:title"]');
     if (og && og.getAttribute('content') !== want) og.setAttribute('content', want);
